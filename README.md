@@ -1,21 +1,21 @@
 # OCReasy
 
-Extrai texto de arquivos PDF escaneados via OCR (Reconhecimento Óptico de Caracteres).  
-Suporta saída em **texto puro (`.txt`)** ou **PDF pesquisável (`.pdf`)**, com suporte a documentos em português e inglês.
+A lightweight command-line tool that extracts text from scanned PDF files using OCR (Optical Character Recognition).  
+Supports output as **plain text (`.txt`)** or **searchable PDF (`.pdf`)**, with built-in support for Portuguese and English documents.
 
-> ⚠️ **Sistema operacional:** OCReasy foi desenvolvido e testado exclusivamente para **Windows**. Os executáveis bundled (Tesseract e Poppler) são binários Windows 64-bit e não funcionarão em macOS ou Linux.
+> ⚠️ **Operating system:** OCReasy was developed and tested exclusively for **Windows**. The bundled executables (Tesseract and Poppler) are Windows 64-bit binaries and will not work on macOS or Linux.
 
-> **Importante:** OCReasy é indicado para PDFs de imagens (escaneados). PDFs gerados digitalmente já possuem texto embutido e não precisam de OCR.
+> **Note:** OCReasy is intended for image-based PDFs (scanned documents). Digitally generated PDFs already contain embedded text and do not require OCR.
 
 ---
 
-## Requisitos
+## Requirements
 
 - Python 3.10+
-- Dependências listadas em `requirements.txt`
-- Pastas `tesseract\` e `poppler-26.02.0\` presentes no diretório do projeto (ver seção **Executáveis bundled** abaixo)
+- Dependencies listed in `requirements.txt`
+- Folders `tesseract\` and `poppler-26.02.0\` present in the project directory (see **Bundled Executables** section below)
 
-### Instalação das dependências Python
+### Installing Python dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -23,30 +23,30 @@ pip install -r requirements.txt
 
 ---
 
-## Executáveis bundled
+## Bundled Executables
 
-OCReasy utiliza dois executáveis externos que devem estar presentes na pasta do projeto. Eles **não precisam ser instalados no sistema** — basta extrair/copiar as pastas conforme a estrutura indicada abaixo.
+OCReasy relies on two external executables that must be present in the project folder. **Neither needs to be installed system-wide** — simply extract or copy the folders as shown in the project structure below.
 
 ### Tesseract OCR `v5.5.0.20241111`
 
-Motor de OCR responsável pelo reconhecimento de texto.
+The OCR engine responsible for text recognition.
 
 - **Download:** [github.com/UB-Mannheim/tesseract/wiki](https://github.com/UB-Mannheim/tesseract/wiki)
-- **Arquivo utilizado:** `tesseract-ocr-w64-setup-5.5.0.20241111.exe`
-- Instale e copie o conteúdo da pasta de instalação (padrão: `C:\Users\<user>\AppData\Local\Programs\Tesseract-OCR\`) para a pasta `tesseract\` no projeto
-- Certifique-se de que os arquivos de língua `por.traineddata` e `eng.traineddata` estejam presentes em `tesseract\tessdata\`
+- **File used:** `tesseract-ocr-w64-setup-5.5.0.20241111.exe`
+- Install it and copy the contents of the installation folder (default: `C:\Users\<user>\AppData\Local\Programs\Tesseract-OCR\`) into the `tesseract\` folder in the project
+- Make sure the language files `por.traineddata` and `eng.traineddata` are present under `tesseract\tessdata\`
 
 ### Poppler `v26.02.0-0`
 
-Utilitário para conversão de páginas PDF em imagens.
+Utility for converting PDF pages into images.
 
 - **Download:** [github.com/oschwartz10612/poppler-windows/releases](https://github.com/oschwartz10612/poppler-windows/releases)
-- **Arquivo utilizado:** `Release-26.02.0-0.zip`
-- Extraia o `.zip` diretamente na pasta do projeto — o diretório resultante deve ser `poppler-26.02.0\`
+- **File used:** `Release-26.02.0-0.zip`
+- Extract the `.zip` directly into the project folder — the resulting directory must be named `poppler-26.02.0\`
 
 ---
 
-## Estrutura esperada do projeto
+## Project Structure
 
 ```
 OCReasy/
@@ -65,7 +65,7 @@ OCReasy/
 
 ---
 
-## Uso
+## Usage
 
 ```bash
 python main.py <input> <output> [--lang {pt,en}] [--format {txt,pdf}]
@@ -73,47 +73,47 @@ python main.py <input> <output> [--lang {pt,en}] [--format {txt,pdf}]
 
 ---
 
-## Parâmetros
+## Parameters
 
-| Parâmetro | Obrigatório | Descrição |
+| Parameter | Required | Description |
 |---|---|---|
-| `input` | ✅ | Caminho completo do PDF de entrada. Use aspas se houver espaços no caminho. |
-| `output` | ✅ | Caminho do arquivo de saída. Use extensão `.txt` ou `.pdf` conforme o formato escolhido. |
-| `--lang` | ❌ | Idioma do documento. `pt` para português (padrão) ou `en` para inglês. |
-| `--format` | ❌ | Formato de saída. `txt` para texto puro (padrão) ou `pdf` para PDF pesquisável. |
+| `input` | ✅ | Full path to the input PDF file. Use quotes if the path contains spaces. |
+| `output` | ✅ | Path to the output file. Use `.txt` or `.pdf` extension matching the chosen format. |
+| `--lang` | ❌ | Document language for OCR. `pt` for Portuguese (default) or `en` for English. |
+| `--format` | ❌ | Output format. `txt` for plain text (default) or `pdf` for searchable PDF. |
 
 ---
 
-## Exemplos
+## Examples
 
-### Extrair texto para `.txt` em português (padrão)
+### Extract text to `.txt` in Portuguese (default)
 ```bash
-python main.py "C:\Users\user\Downloads\documento.pdf" saida.txt
+python main.py "C:\Users\user\Downloads\document.pdf" output.txt
 ```
 
-### Extrair texto para `.txt` em inglês
+### Extract text to `.txt` in English
 ```bash
-python main.py "C:\Users\user\Downloads\document.pdf" saida.txt --lang en
+python main.py "C:\Users\user\Downloads\document.pdf" output.txt --lang en
 ```
 
-### Gerar PDF pesquisável em português
+### Generate searchable PDF in Portuguese
 ```bash
-python main.py "C:\Users\user\Downloads\documento.pdf" saida.pdf --format pdf
+python main.py "C:\Users\user\Downloads\document.pdf" output.pdf --format pdf
 ```
 
-### Gerar PDF pesquisável em inglês
+### Generate searchable PDF in English
 ```bash
-python main.py "C:\Users\user\Downloads\document.pdf" saida.pdf --lang en --format pdf
+python main.py "C:\Users\user\Downloads\document.pdf" output.pdf --lang en --format pdf
 ```
 
-### Sobrescrever o arquivo original com PDF pesquisável
+### Overwrite the original file with a searchable PDF
 ```bash
-python main.py "C:\Users\user\Downloads\documento.pdf" "C:\Users\user\Downloads\documento.pdf" --format pdf
+python main.py "C:\Users\user\Downloads\document.pdf" "C:\Users\user\Downloads\document.pdf" --format pdf
 ```
 
 ---
 
-## Ajuda via terminal
+## Help
 
 ```bash
 python main.py --help
@@ -121,9 +121,9 @@ python main.py --help
 
 ---
 
-## Observações
+## Notes
 
-- Caminhos com espaços devem ser envolvidos em aspas duplas: `"C:\Meus Documentos\arquivo.pdf"`
-- O argumento `--format pdf` corrige automaticamente a extensão do arquivo de saída para `.pdf` caso seja informada outra extensão
-- A qualidade do OCR depende da resolução e nitidez do PDF escaneado. Scans abaixo de 300 DPI tendem a produzir resultados ruins
-- Para documentos bilíngues, escolha o idioma predominante no texto
+- Paths containing spaces must be wrapped in double quotes: `"C:\My Documents\file.pdf"`
+- When using `--format pdf`, the output file extension is automatically corrected to `.pdf` if a different extension is provided
+- OCR quality depends on the resolution and clarity of the scanned PDF. Scans below 300 DPI tend to produce poor results
+- For bilingual documents, choose the predominant language
