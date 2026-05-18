@@ -57,6 +57,10 @@ coverage.xml
 .pytest_cache/
 cover/
 
+# Output files
+.pdf
+.txt
+
 # Translations
 *.mo
 *.pot
